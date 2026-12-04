@@ -30,7 +30,9 @@
         "temperature",
         "humidity",
         "ultrasonic",
-        "light"
+        "light",
+        "soil_moisture",
+        "sprinkler"
       ]
     },
     "value": {

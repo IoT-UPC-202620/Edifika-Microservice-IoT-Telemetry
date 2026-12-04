@@ -97,8 +97,8 @@ public class TelemetryQueryServiceImpl implements TelemetryQueryService {
     public ReadingSeriesResource getReadingSeries(GetReadingSeriesQuery query) {
         String unitStr = switch (query.magnitude()) {
             case TEMPERATURE -> "°C";
-            case HUMIDITY -> "%";
-            case LIGHT -> "state";
+            case HUMIDITY, SOIL_MOISTURE -> "%";
+            case LIGHT, SPRINKLER -> "state";
         };
         List<ReadingPointResource> points = new ArrayList<>();
 

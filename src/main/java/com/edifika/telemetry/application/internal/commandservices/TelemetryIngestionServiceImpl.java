@@ -273,10 +273,10 @@ public class TelemetryIngestionServiceImpl implements TelemetryIngestionService 
         if (magnitude == Magnitude.TEMPERATURE) {
             return "°C";
         }
-        if (magnitude == Magnitude.HUMIDITY) {
+        if (magnitude == Magnitude.HUMIDITY || magnitude == Magnitude.SOIL_MOISTURE) {
             return "%";
         }
-        if (magnitude == Magnitude.LIGHT) {
+        if (magnitude == Magnitude.LIGHT || magnitude == Magnitude.SPRINKLER) {
             return "state";
         }
         return unit != null ? unit : "";
