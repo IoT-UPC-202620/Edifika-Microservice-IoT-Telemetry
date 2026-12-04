@@ -95,7 +95,11 @@ public class TelemetryQueryServiceImpl implements TelemetryQueryService {
 
     @Override
     public ReadingSeriesResource getReadingSeries(GetReadingSeriesQuery query) {
-        String unitStr = query.magnitude() == Magnitude.TEMPERATURE ? "°C" : "%";
+        String unitStr = switch (query.magnitude()) {
+            case TEMPERATURE -> "°C";
+            case HUMIDITY -> "%";
+            case LIGHT -> "state";
+        };
         List<ReadingPointResource> points = new ArrayList<>();
 
         if ("raw".equalsIgnoreCase(query.bucket())) {
